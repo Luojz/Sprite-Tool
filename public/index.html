@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雪碧图生成工具</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <header>
+      <h1>🎨 雪碧图生成工具</h1>
+      <p class="subtitle">快速生成雪碧图和 CSS 代码</p>
+    </header>
+
+    <!-- 使用说明 -->
+    <section class="instructions">
+      <h3>📖 使用说明</h3>
+      <ol>
+        <li>准备包含图标的 ZIP 文件（支持 PNG、JPG、JPEG、GIF）</li>
+        <li>上传到下方区域（拖拽或点击上传）</li>
+        <li>等待处理完成</li>
+        <li>复制 CSS 代码或下载图片</li>
+      </ol>
+      <p class="limits">文件大小限制: 最大 50MB | 图片数量: 最多 500 张</p>
+    </section>
+
+    <!-- 上传区域 -->
+    <section id="uploadSection" class="upload-section">
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-zone-content">
+          <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p class="drop-text">拖拽 ZIP 文件到这里</p>
+          <p class="drop-subtext">或</p>
+          <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+            选择文件
+          </button>
+          <input type="file" id="fileInput" accept=".zip" style="display: none;">
+          <p class="file-hint">只支持 .zip 格式</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 进度显示 -->
+    <section id="progressSection" class="progress-section" style="display: none;">
+      <div class="progress-container">
+        <div class="spinner"></div>
+        <p id="progressText" class="progress-text">正在处理...</p>
+      </div>
+    </section>
+
+    <!-- 错误提示 -->
+    <section id="errorSection" class="error-section" style="display: none;">
+      <div class="error-box">
+        <p id="errorText" class="error-text"></p>
+        <button class="btn-secondary" onclick="resetUpload()">重新上传</button>
+      </div>
+    </section>
+
+    <!-- 结果展示 -->
+    <section id="resultSection" class="result-section" style="display: none;">
+      <!-- 雪碧图展示 -->
+      <div class="spritesheet-container">
+        <h2>✨ 生成的雪碧图</h2>
+        <div class="spritesheet-wrapper">
+          <img id="spritesheetImage" class="spritesheet-image" alt="雪碧图">
+          <div class="spritesheet-info">
+            <p id="spritesheetSize" class="size-info"></p>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="btn-primary" onclick="downloadSpritesheet()">
+            📥 下载 PNG
+          </button>
+          <button class="btn-secondary" onclick="copyBase64()">
+            📋 复制 Base64
+          </button>
+        </div>
+      </div>
+
+      <!-- 图标网格 -->
+      <div class="icons-grid">
+        <h2>🎯 图标列表</h2>
+        <div class="grid-actions">
+          <button class="btn-primary" onclick="copyAllCSS()">
+            📋 复制所有 CSS
+          </button>
+        </div>
+        <div id="iconsGrid" class="icons-container"></div>
+      </div>
+    </section>
+
+    <!-- 提示框 -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <p>Built with ❤️ by luojz</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
